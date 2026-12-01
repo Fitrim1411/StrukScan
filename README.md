@@ -15,7 +15,7 @@ Exact match of the receipt **total** on photos from a public receipt dataset ([R
 | Row parser + NAFNet restoration | 35/43 (81%) | **9/17 (53%)** |
 
 - **Dev vs test.** The parser was developed while looking at the dev photos only. The test photos are of *different receipts*. The dataset has the same receipt photographed several times across its splits, so 7 duplicates of dev receipts were removed from test. The drop from 84% to 65% is the honest overfitting gap, and 65% is the number to quote.
-- **Restoration was removed.** The v1 app ran a 96 MB NAFNet model before OCR. It squeezes the photo to 512 px and sometimes invents digits: `114.473` became `1.140`, and `17.600` became `20.000`. It cost accuracy and about 1 s per scan, so it is no longer in the app.
+- **Restoration was removed.** The v1 app ran a 96 MB NAFNet model before OCR. It squeezes the photo to 512 px and softens the print, and OCR then misreads more totals (`114.473` read as `1.140`, `17.600` as `20.000`). It cost accuracy and about 1 s per scan, so it is no longer in the app.
 - **The server was removed.** v1 sent photos to a Hugging Face Space that is now offline, which meant the app could not read receipts at all. Apple Vision now does the OCR on device.
 
 ## How it works
@@ -36,6 +36,6 @@ Exact match of the receipt **total** on photos from a public receipt dataset ([R
 
 ## Limits
 
-Very faded or blurred prints (e.g. `6.900` read as `Б, 900`) are OCR errors that no parser can fix. Item lists are extracted too, but only the total is benchmarked.
+The benchmark photos are 640×640 (the dataset was resized on export), which is harsher than a 12 MP camera photo. Very faded or blurred prints (e.g. `6.900` read as `Б, 900`) are OCR errors that no parser can fix. Item lists are extracted too, but only the total is benchmarked.
 
 Team project from the Apple Developer Institute (AI/ML, Challenge 1). The v1 app, the NAFNet restoration model and the PaddleOCR experiments came from the team. This v2 (on-device OCR, row parser, benchmark) is by Fitri Maharani.
