@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		448D96AC2FB9366300A0AC16 /* onnxruntime in Frameworks */ = {isa = PBXBuildFile; productRef = 448D96AB2FB9366300A0AC16 /* onnxruntime */; };
-		448D96AE2FB9366300A0AC16 /* onnxruntime_extensions in Frameworks */ = {isa = PBXBuildFile; productRef = 448D96AD2FB9366300A0AC16 /* onnxruntime_extensions */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,8 +39,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				448D96AE2FB9366300A0AC16 /* onnxruntime_extensions in Frameworks */,
-				448D96AC2FB9366300A0AC16 /* onnxruntime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,8 +81,6 @@
 			);
 			name = StrukScan;
 			packageProductDependencies = (
-				448D96AB2FB9366300A0AC16 /* onnxruntime */,
-				448D96AD2FB9366300A0AC16 /* onnxruntime_extensions */,
 			);
 			productName = StrukScan;
 			productReference = 448D96772FB9315400A0AC16 /* StrukScan.app */;
@@ -117,7 +111,6 @@
 			mainGroup = 448D966E2FB9315400A0AC16;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				448D96AA2FB9366300A0AC16 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 448D96782FB9315400A0AC16 /* Products */;
@@ -281,6 +274,7 @@
 				DEVELOPMENT_TEAM = J68D832FLV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[arch=*]" = "$(SRCROOT)/StrukScan";
 				INFOPLIST_KEY_NSCameraUsageDescription = "";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -364,29 +358,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		448D96AA2FB9366300A0AC16 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/microsoft/onnxruntime-swift-package-manager";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.24.2;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		448D96AB2FB9366300A0AC16 /* onnxruntime */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 448D96AA2FB9366300A0AC16 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */;
-			productName = onnxruntime;
-		};
-		448D96AD2FB9366300A0AC16 /* onnxruntime_extensions */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 448D96AA2FB9366300A0AC16 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */;
-			productName = onnxruntime_extensions;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 448D966F2FB9315400A0AC16 /* Project object */;
 }

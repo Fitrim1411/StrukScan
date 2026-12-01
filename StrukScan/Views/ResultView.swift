@@ -14,13 +14,13 @@ struct ResultView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var store: ReceiptStore
 
-    @State private var storeName = ""
-    @State private var tanggal   = Date()
-    @State private var items     : [ReceiptItem] = []
-    @State private var total     = 0
-    @State private var isEditing = false
-    @State private var showSaved = false
-    @State private var isLoading = true
+    @State private var storeName    = ""
+    @State private var tanggal      = Date()
+    @State private var items        : [ReceiptItem] = []
+    @State private var total        = 0
+    @State private var isEditing    = false
+    @State private var showSaved    = false
+    @State private var isLoading    = true
 
     var body: some View {
         NavigationStack {
@@ -28,19 +28,20 @@ struct ResultView: View {
                 Color(.systemGroupedBackground).ignoresSafeArea()
 
                 if isLoading {
-                    // Loading state
                     VStack(spacing: 20) {
                         ProgressView()
                             .scaleEffect(1.5)
                         Text("Membaca struk...")
                             .font(.headline)
                             .foregroundColor(.secondary)
+                        Text("Diproses di perangkat, tanpa internet")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
                     }
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
 
-                            // ── Preview Foto ──
                             Image(uiImage: image)
                                 .resizable()
                                 .scaledToFit()
@@ -101,7 +102,6 @@ struct ResultView: View {
                             // ── List Item ──
                             GroupBox {
                                 VStack(spacing: 0) {
-                                    // Header
                                     HStack {
                                         Text("NAMA BARANG")
                                             .font(.caption2.bold())
@@ -274,11 +274,16 @@ struct ResultView: View {
 
     private func runOCR() {
         isLoading = true
-        OCRManager.shared.recognize(image: image) { name, receiptItems, receiptTotal in
-            storeName = name
-            items     = receiptItems
-            total     = receiptTotal
-            isLoading = false
+        let orientation = CGImagePropertyOrientation(image.imageOrientation)
+        DispatchQueue.global(qos: .userInitiated).async {
+            let r = image.cgImage.map { ReceiptReader.read($0, orientation: orientation) } ?? ParsedReceipt()
+            DispatchQueue.main.async {
+                storeName = r.storeName
+                items     = r.items.map { ReceiptItem(nama: $0.name, harga: $0.price) }
+                total     = r.total
+                if let d = r.date { tanggal = d }
+                isLoading = false
+            }
         }
     }
 
@@ -293,6 +298,21 @@ struct ResultView: View {
         showSaved = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             dismiss()
+        }
+    }
+}
+
+extension CGImagePropertyOrientation {
+    init(_ o: UIImage.Orientation) {
+        switch o {
+        case .down: self = .down
+        case .left: self = .left
+        case .right: self = .right
+        case .upMirrored: self = .upMirrored
+        case .downMirrored: self = .downMirrored
+        case .leftMirrored: self = .leftMirrored
+        case .rightMirrored: self = .rightMirrored
+        default: self = .up
         }
     }
 }
